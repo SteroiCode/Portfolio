@@ -495,93 +495,221 @@
             gap: 1rem;
             flex-wrap: wrap;
         }
+        /* Folder card grid */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 1.5rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
         }
-        .project-card {
-            background: rgba(8, 8, 10, 0.72);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            overflow: hidden;
-            transition: transform 0.3s ease, border-color 0.3s;
-            display: flex;
-            flex-direction: column;
-        }
-        .project-card:hover { transform: translateY(-6px); border-color: rgba(168,85,247,0.4); box-shadow: 0 8px 32px rgba(168,85,247,0.1); }
-
-        .project-card.large { grid-column: span 7; }
-        .project-card.small { grid-column: span 5; }
-        .project-card.full  { grid-column: span 4; }
-
-        .project-thumb {
-            width: 100%;
-            aspect-ratio: 16/9;
-            background: #0d0d0d;
-            overflow: hidden;
+        /* Base folder card */
+        .folder-card {
             position: relative;
+            cursor: pointer;
         }
-        .project-thumb-inner {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3.5rem;
-            color: rgba(200,169,110,0.15);
-            transition: transform 0.4s ease;
-        }
-        .project-card:hover .project-thumb-inner { transform: scale(1.08); }
+        .folder-card:hover .folder-body { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(168,85,247,0.08); }
+        .folder-card:hover .folder-preview-stack { transform: translateY(-8px); }
 
-        .project-body {
-            padding: 1.5rem;
-            flex: 1;
+        /* Folder body — the dark folder shell */
+        .folder-body {
+            position: relative;
+            background: linear-gradient(160deg, #1a1a1f 0%, #111114 60%, #0d0d10 100%);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 16px;
+            padding: 1.6rem 1.6rem 1.4rem;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+            min-height: 230px;
+        }
+        /* Folder tab on top-left */
+        .folder-body::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: 20px;
+            width: 54px; height: 10px;
+            background: linear-gradient(160deg, #1a1a1f, #111114);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-bottom: none;
+            border-radius: 6px 6px 0 0;
+        }
+        /* Subtle inner glow at top */
+        .folder-body::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(168,85,247,0.15), transparent);
+        }
+
+        /* Preview cards that stick up out of the folder */
+        .folder-preview-stack {
+            position: relative;
+            height: 110px;
+            margin-bottom: 1.2rem;
+            transition: transform 0.35s ease;
+        }
+        .folder-preview-stack .preview-card {
+            position: absolute;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        /* Back card — slightly rotated, peeking */
+        .folder-preview-stack .preview-card:nth-child(1) {
+            width: 72%; height: 90px;
+            top: 0; right: 0;
+            transform: rotate(4deg) translateY(-18px);
+            background: #1e1e28;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        /* Front card — straight, sits on top */
+        .folder-preview-stack .preview-card:nth-child(2) {
+            width: 78%; height: 95px;
+            top: 0; left: 0;
+            transform: rotate(-2deg) translateY(-22px);
+            z-index: 2;
+            background: #12121a;
+        }
+        .preview-card-inner {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem;
+            color: rgba(168,85,247,0.25);
+            background: linear-gradient(135deg, #0f0f18 0%, #1a1a26 100%);
+        }
+        .preview-card-inner.has-iframe {
+            padding: 0; overflow: hidden; position: relative;
+        }
+        .preview-card-inner.has-iframe iframe {
+            width: 300%; height: 300%;
+            border: none;
+            transform: scale(0.333);
+            transform-origin: top left;
+            pointer-events: none;
+        }
+
+        /* Folder footer row */
+        .folder-footer {
             display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-        .project-tags {
-            display: flex;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-        }
-        .project-tag {
-            font-size: 0.65rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 0.2rem 0.6rem;
-            border: 1px solid var(--border);
-            border-radius: 2px;
-            color: var(--muted);
-        }
-        .project-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-        }
-        .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; flex: 1; }
-        .project-links {
-            display: flex;
-            gap: 1rem;
+            align-items: flex-end;
+            justify-content: space-between;
             margin-top: 0.5rem;
         }
-        .project-link {
+        .folder-count {
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text);
+            line-height: 1;
+        }
+        .folder-label {
             font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent);
+            color: var(--muted);
+            font-weight: 500;
+            margin-top: 0.2rem;
+        }
+        .folder-menu-btn {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            color: var(--muted);
+            font-size: 0.7rem;
+            gap: 2px;
+            transition: background 0.2s, color 0.2s;
             text-decoration: none;
-            display: flex;
+        }
+        .folder-menu-btn:hover { background: rgba(168,85,247,0.15); color: var(--accent); border-color: rgba(168,85,247,0.3); }
+
+        /* Flyout panel that opens when clicking a folder */
+        .folder-panel {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
             align-items: center;
-            gap: 0.35rem;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .folder-panel.open { display: flex; }
+        .folder-panel-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+        }
+        .folder-panel-box {
+            position: relative;
+            z-index: 1;
+            background: #111115;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 760px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+        }
+        .folder-panel-close {
+            position: absolute;
+            top: 1.2rem; right: 1.2rem;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: var(--muted);
+            width: 32px; height: 32px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        .folder-panel-close:hover { background: rgba(168,85,247,0.2); color: var(--accent); }
+        .panel-project-list { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
+        .panel-project-item {
+            display: flex; gap: 1.2rem; align-items: flex-start;
+            padding: 1.2rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            transition: border-color 0.2s;
+        }
+        .panel-project-item:hover { border-color: rgba(168,85,247,0.25); }
+        .panel-project-icon {
+            width: 44px; height: 44px; min-width: 44px;
+            border-radius: 10px;
+            background: rgba(168,85,247,0.1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            color: var(--accent);
+        }
+        .panel-project-info { flex: 1; }
+        .panel-project-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+        .panel-project-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin-bottom: 0.6rem; }
+        .panel-project-tags { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+        .panel-project-tag {
+            font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em;
+            text-transform: uppercase; padding: 0.15rem 0.5rem;
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 2px;
+            color: var(--muted);
+        }
+        .panel-project-links { display: flex; gap: 0.75rem; margin-top: 0.75rem; }
+        .panel-project-link {
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--accent);
+            text-decoration: none; display: flex; align-items: center; gap: 0.3rem;
             transition: opacity 0.2s;
         }
-        .project-link:hover { opacity: 0.7; }
+        .panel-project-link:hover { opacity: 0.7; }
 
         /* ── Experience ─────────────────────────────────────────────── */
         #experience { padding: 7rem 0; }
@@ -735,8 +863,7 @@
             .about-img-wrap { max-width: 360px; margin: 0 auto; }
             .exp-grid { grid-template-columns: 1fr; gap: 2.5rem; }
             .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
-            .project-card.large, .project-card.small { grid-column: span 12; }
-            .project-card.full  { grid-column: span 12; }
+            .projects-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 768px) {
@@ -972,124 +1099,292 @@
         </div>
 
         <div class="projects-grid fade-in">
-            <!-- Large featured project -->
-            <div class="project-card large">
-                <div class="project-thumb">
-                    <div class="project-thumb-inner">
-                        <i class="fa-solid fa-cart-shopping"></i>
+
+            <!-- ── Folder 1: Projects ── -->
+            <div class="folder-card" onclick="openPanel('panel-projects')">
+                <div class="folder-body">
+                    <div class="folder-preview-stack">
+                        <div class="preview-card">
+                            <div class="preview-card-inner">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </div>
+                        </div>
+                        <div class="preview-card">
+                            <div class="preview-card-inner has-iframe">
+                                <iframe src="https://aquarium-booking-production.up.railway.app" loading="lazy" scrolling="no" title="AquaDiveDeep Preview"></iframe>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="project-tag">Laravel</span>
-                        <span class="project-tag">React</span>
-                        <span class="project-tag">MySQL</span>
-                        <span class="project-tag">Featured</span>
-                    </div>
-                    <h3 class="project-title">E-Commerce Platform</h3>
-                    <p class="project-desc">
-                        A full-featured online store with product management, cart system, Stripe payments,
-                        order tracking, and an admin dashboard. Built with Laravel API + React frontend.
-                    </p>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class="fa-brands fa-github"></i> Code</a>
-                        <a href="#" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                    <div class="folder-footer">
+                        <div>
+                            <div class="folder-count">5</div>
+                            <div class="folder-label">Projects</div>
+                        </div>
+                        <span class="folder-menu-btn" title="Browse projects">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </span>
                     </div>
                 </div>
             </div>
 
-            <!-- Secondary project -->
-            <div class="project-card small">
-                <div class="project-thumb">
-                    <div class="project-thumb-inner">
-                        <i class="fa-solid fa-chart-line"></i>
+            <!-- ── Folder 2: Certificates ── -->
+            <div class="folder-card" onclick="openPanel('panel-certificates')">
+                <div class="folder-body">
+                    <div class="folder-preview-stack">
+                        <div class="preview-card">
+                            <div class="preview-card-inner" style="background:linear-gradient(135deg,#0f1a2a,#1a2a3a);">
+                                <i class="fa-solid fa-award" style="color:rgba(96,165,250,0.4)"></i>
+                            </div>
+                        </div>
+                        <div class="preview-card">
+                            <div class="preview-card-inner" style="background:linear-gradient(135deg,#111823,#1c2535);">
+                                <i class="fa-solid fa-certificate" style="color:rgba(96,165,250,0.35)"></i>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="project-tag">Node.js</span>
-                        <span class="project-tag">Vue</span>
-                        <span class="project-tag">PostgreSQL</span>
-                    </div>
-                    <h3 class="project-title">Analytics Dashboard</h3>
-                    <p class="project-desc">
-                        Real-time data visualization dashboard with custom charts, user role management,
-                        and CSV export functionality.
-                    </p>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class="fa-brands fa-github"></i> Code</a>
-                        <a href="#" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bottom row -->
-            <div class="project-card full">
-                <div class="project-thumb" style="aspect-ratio:16/8; overflow:hidden; position:relative;">
-                    <iframe
-                        src="https://aquarium-booking-production.up.railway.app"
-                        style="width:200%; height:200%; border:none; transform:scale(0.5); transform-origin:top left; pointer-events:none;"
-                        loading="lazy"
-                        scrolling="no"
-                        title="Aquariums Booking Preview"
-                    ></iframe>
-                    <div style="position:absolute;inset:0;"></div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="project-tag">Laravel</span>
-                        <span class="project-tag">PHP</span>
-                        <span class="project-tag">MySQL</span>
-                    </div>
-                    <h3 class="project-title">AquaDiveDeep — Aquariums Booking</h3>
-                    <p class="project-desc">A full aquarium ticket booking system with login, scheduling, seat management, and admin controls. Live on Railway.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/SteroiCode/aquarium-booking" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> Code</a>
-                        <a href="https://aquarium-booking-production.up.railway.app" target="_blank" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                    <div class="folder-footer">
+                        <div>
+                            <div class="folder-count">6</div>
+                            <div class="folder-label">Certificates</div>
+                        </div>
+                        <span class="folder-menu-btn" title="Browse certificates">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </span>
                     </div>
                 </div>
             </div>
 
-            <div class="project-card full">
-                <div class="project-thumb" style="aspect-ratio:16/8">
-                    <div class="project-thumb-inner">
-                        <i class="fa-solid fa-comments"></i>
+            <!-- ── Folder 3: Awards ── -->
+            <div class="folder-card" onclick="openPanel('panel-awards')">
+                <div class="folder-body">
+                    <div class="folder-preview-stack">
+                        <div class="preview-card">
+                            <div class="preview-card-inner" style="background:linear-gradient(135deg,#1a150a,#2a2010);">
+                                <i class="fa-solid fa-trophy" style="color:rgba(234,179,8,0.35)"></i>
+                            </div>
+                        </div>
+                        <div class="preview-card">
+                            <div class="preview-card-inner" style="background:linear-gradient(135deg,#13100a,#201a0e);">
+                                <i class="fa-solid fa-medal" style="color:rgba(234,179,8,0.3)"></i>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="project-tag">Laravel</span>
-                        <span class="project-tag">WebSockets</span>
-                    </div>
-                    <h3 class="project-title">Real-Time Chat App</h3>
-                    <p class="project-desc">WebSocket-powered messaging with rooms, auth, and file sharing.</p>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class="fa-brands fa-github"></i> Code</a>
+                    <div class="folder-footer">
+                        <div>
+                            <div class="folder-count">5</div>
+                            <div class="folder-label">Awards</div>
+                        </div>
+                        <span class="folder-menu-btn" title="Browse awards">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </span>
                     </div>
                 </div>
             </div>
 
-            <div class="project-card full">
-                <div class="project-thumb" style="aspect-ratio:16/8">
-                    <div class="project-thumb-inner">
-                        <i class="fa-solid fa-id-card"></i>
+        </div><!-- /projects-grid -->
+    </div>
+</section>
+
+<!-- ══ PROJECT PANELS ════════════════════════════════════════════════ -->
+<!-- Projects panel -->
+<div class="folder-panel" id="panel-projects">
+    <div class="folder-panel-backdrop" onclick="closePanel('panel-projects')"></div>
+    <div class="folder-panel-box">
+        <button class="folder-panel-close" onclick="closePanel('panel-projects')"><i class="fa-solid fa-xmark"></i></button>
+        <span class="section-label">All Projects</span>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;margin-top:0.25rem;">My Work</h3>
+        <div class="panel-project-list">
+            <div class="panel-project-item">
+                <div class="panel-project-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">E-Commerce Platform</div>
+                    <div class="panel-project-desc">Full-featured online store with product management, cart system, Stripe payments, order tracking, and admin dashboard. Laravel API + React frontend.</div>
+                    <div class="panel-project-tags">
+                        <span class="panel-project-tag">Laravel</span>
+                        <span class="panel-project-tag">React</span>
+                        <span class="panel-project-tag">MySQL</span>
+                    </div>
+                    <div class="panel-project-links">
+                        <a href="#" class="panel-project-link"><i class="fa-brands fa-github"></i> Code</a>
+                        <a href="#" class="panel-project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
                     </div>
                 </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="project-tag">React</span>
-                        <span class="project-tag">REST API</span>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Analytics Dashboard</div>
+                    <div class="panel-project-desc">Real-time data visualization dashboard with custom charts, user role management, and CSV export functionality.</div>
+                    <div class="panel-project-tags">
+                        <span class="panel-project-tag">Node.js</span>
+                        <span class="panel-project-tag">Vue</span>
+                        <span class="panel-project-tag">PostgreSQL</span>
                     </div>
-                    <h3 class="project-title">Portfolio CMS</h3>
-                    <p class="project-desc">Headless CMS for portfolio management with drag-and-drop ordering.</p>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class="fa-brands fa-github"></i> Code</a>
+                    <div class="panel-project-links">
+                        <a href="#" class="panel-project-link"><i class="fa-brands fa-github"></i> Code</a>
+                        <a href="#" class="panel-project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon"><i class="fa-solid fa-fish"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">AquaDiveDeep — Aquariums Booking</div>
+                    <div class="panel-project-desc">Full aquarium ticket booking system with login, scheduling, seat management, and admin controls. Live on Railway.</div>
+                    <div class="panel-project-tags">
+                        <span class="panel-project-tag">Laravel</span>
+                        <span class="panel-project-tag">PHP</span>
+                        <span class="panel-project-tag">MySQL</span>
+                    </div>
+                    <div class="panel-project-links">
+                        <a href="https://github.com/SteroiCode/aquarium-booking" target="_blank" class="panel-project-link"><i class="fa-brands fa-github"></i> Code</a>
+                        <a href="https://aquarium-booking-production.up.railway.app" target="_blank" class="panel-project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon"><i class="fa-solid fa-comments"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Real-Time Chat App</div>
+                    <div class="panel-project-desc">WebSocket-powered messaging with rooms, authentication, and file sharing.</div>
+                    <div class="panel-project-tags">
+                        <span class="panel-project-tag">Laravel</span>
+                        <span class="panel-project-tag">WebSockets</span>
+                    </div>
+                    <div class="panel-project-links">
+                        <a href="#" class="panel-project-link"><i class="fa-brands fa-github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon"><i class="fa-solid fa-id-card"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Portfolio CMS</div>
+                    <div class="panel-project-desc">Headless CMS for portfolio management with drag-and-drop ordering.</div>
+                    <div class="panel-project-tags">
+                        <span class="panel-project-tag">React</span>
+                        <span class="panel-project-tag">REST API</span>
+                    </div>
+                    <div class="panel-project-links">
+                        <a href="#" class="panel-project-link"><i class="fa-brands fa-github"></i> Code</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</section>
+</div>
+
+<!-- Certificates panel -->
+<div class="folder-panel" id="panel-certificates">
+    <div class="folder-panel-backdrop" onclick="closePanel('panel-certificates')"></div>
+    <div class="folder-panel-box">
+        <button class="folder-panel-close" onclick="closePanel('panel-certificates')"><i class="fa-solid fa-xmark"></i></button>
+        <span class="section-label">Credentials</span>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;margin-top:0.25rem;">Certificates</h3>
+        <div class="panel-project-list">
+            <div class="panel-project-item">
+                <div class="panel-project-icon" style="background:rgba(96,165,250,0.1);color:#60a5fa;"><i class="fa-solid fa-certificate"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Full-Stack Web Development</div>
+                    <div class="panel-project-desc">Completed full-stack web development program covering frontend, backend, and databases.</div>
+                    <div class="panel-project-tags"><span class="panel-project-tag">Web Dev</span></div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon" style="background:rgba(96,165,250,0.1);color:#60a5fa;"><i class="fa-solid fa-certificate"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Laravel Framework Certification</div>
+                    <div class="panel-project-desc">Certified in building enterprise-grade applications using the Laravel PHP framework.</div>
+                    <div class="panel-project-tags"><span class="panel-project-tag">Laravel</span><span class="panel-project-tag">PHP</span></div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon" style="background:rgba(96,165,250,0.1);color:#60a5fa;"><i class="fa-solid fa-certificate"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">React.js Development</div>
+                    <div class="panel-project-desc">Completed React.js development course covering hooks, context, and advanced patterns.</div>
+                    <div class="panel-project-tags"><span class="panel-project-tag">React</span><span class="panel-project-tag">JavaScript</span></div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon" style="background:rgba(96,165,250,0.1);color:#60a5fa;"><i class="fa-solid fa-certificate"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Database Design & MySQL</div>
+                    <div class="panel-project-desc">Certified in relational database design, normalization, and MySQL query optimization.</div>
+                    <div class="panel-project-tags"><span class="panel-project-tag">MySQL</span><span class="panel-project-tag">SQL</span></div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon" style="background:rgba(96,165,250,0.1);color:#60a5fa;"><i class="fa-solid fa-certificate"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Git & Version Control</div>
+                    <div class="panel-project-desc">Proficiency certificate in Git version control, branching strategies, and collaboration workflows.</div>
+                    <div class="panel-project-tags"><span class="panel-project-tag">Git</span><span class="panel-project-tag">GitHub</span></div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon" style="background:rgba(96,165,250,0.1);color:#60a5fa;"><i class="fa-solid fa-certificate"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Network Administration Basics</div>
+                    <div class="panel-project-desc">Certificate in fundamental network administration, TCP/IP, routing, and CCTV system setup.</div>
+                    <div class="panel-project-tags"><span class="panel-project-tag">Networking</span><span class="panel-project-tag">IT Support</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Awards panel -->
+<div class="folder-panel" id="panel-awards">
+    <div class="folder-panel-backdrop" onclick="closePanel('panel-awards')"></div>
+    <div class="folder-panel-box">
+        <button class="folder-panel-close" onclick="closePanel('panel-awards')"><i class="fa-solid fa-xmark"></i></button>
+        <span class="section-label">Recognition</span>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;margin-top:0.25rem;">Awards</h3>
+        <div class="panel-project-list">
+            <div class="panel-project-item">
+                <div class="panel-project-icon" style="background:rgba(234,179,8,0.1);color:#eab308;"><i class="fa-solid fa-trophy"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Best Web Project — University Showcase</div>
+                    <div class="panel-project-desc">Awarded best web project at BELTEI International University annual tech showcase.</div>
+                    <div class="panel-project-tags"><span class="panel-project-tag">University</span><span class="panel-project-tag">2024</span></div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon" style="background:rgba(234,179,8,0.1);color:#eab308;"><i class="fa-solid fa-medal"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Top IT Student — Year 3</div>
+                    <div class="panel-project-desc">Recognized as top-performing IT student for academic excellence and project contributions.</div>
+                    <div class="panel-project-tags"><span class="panel-project-tag">Academic</span><span class="panel-project-tag">2023</span></div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon" style="background:rgba(234,179,8,0.1);color:#eab308;"><i class="fa-solid fa-star"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Hackathon Finalist</div>
+                    <div class="panel-project-desc">Reached finals at a national-level university hackathon with a full-stack booking platform.</div>
+                    <div class="panel-project-tags"><span class="panel-project-tag">Hackathon</span><span class="panel-project-tag">2024</span></div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon" style="background:rgba(234,179,8,0.1);color:#eab308;"><i class="fa-solid fa-award"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Network Setup Excellence Award</div>
+                    <div class="panel-project-desc">Recognized for outstanding work deploying and maintaining network infrastructure during IT internship.</div>
+                    <div class="panel-project-tags"><span class="panel-project-tag">IT Support</span><span class="panel-project-tag">Networking</span></div>
+                </div>
+            </div>
+            <div class="panel-project-item">
+                <div class="panel-project-icon" style="background:rgba(234,179,8,0.1);color:#eab308;"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="panel-project-info">
+                    <div class="panel-project-name">Dean's List — BELTEI International University</div>
+                    <div class="panel-project-desc">Included in the Dean's List for maintaining high GPA across two consecutive semesters.</div>
+                    <div class="panel-project-tags"><span class="panel-project-tag">Academic</span><span class="panel-project-tag">2023</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- ══ EXPERIENCE ════════════════════════════════════════════════════ -->
 <section id="experience">
@@ -1694,6 +1989,28 @@ try {
             e.target.reset();
         }, 3000);
     }
+
+    // ── Folder panels ─────────────────────────────────────────────────
+    function openPanel(id) {
+        const panel = document.getElementById(id);
+        if (!panel) return;
+        panel.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closePanel(id) {
+        const panel = document.getElementById(id);
+        if (!panel) return;
+        panel.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.folder-panel.open').forEach(p => {
+                p.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        }
+    });
 </script>
 
 </body>
