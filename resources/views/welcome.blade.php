@@ -501,118 +501,124 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 2rem;
         }
-        /* Base folder card */
+        /* ═══════════════════════════════════════════════════════════
+           FOLDER CARDS  — matches the reference design exactly
+           ═══════════════════════════════════════════════════════════ */
+
+        /* Wrapper — provides room for cards that overhang the top */
         .folder-card {
             position: relative;
             cursor: pointer;
+            padding-top: 80px; /* space for the preview cards above the folder */
+            transition: transform 0.35s ease;
         }
-        /* Glow blob under each card */
-        .folder-card::before {
-            content: '';
+        .folder-card:hover { transform: translateY(-8px); }
+
+        /* ── Ambient glow on the page floor (below the folder) ── */
+        .folder-glow {
             position: absolute;
-            bottom: -30px;
+            bottom: -40px;
             left: 50%;
             transform: translateX(-50%);
-            width: 70%;
-            height: 60px;
+            width: 80%;
+            height: 80px;
             border-radius: 50%;
-            background: radial-gradient(ellipse, rgba(168,85,247,0.55) 0%, transparent 70%);
-            filter: blur(18px);
-            z-index: 0;
-            transition: opacity 0.4s ease, width 0.4s ease;
+            filter: blur(28px);
             pointer-events: none;
+            z-index: 0;
+            opacity: 0.7;
+            transition: opacity 0.4s, width 0.4s;
         }
-        .folder-card:hover::before {
-            opacity: 1;
-            width: 90%;
-            background: radial-gradient(ellipse, rgba(168,85,247,0.75) 0%, transparent 70%);
-        }
-        .folder-card:hover .folder-body {
-            transform: translateY(-6px);
-            box-shadow:
-                0 0 0 1px rgba(168,85,247,0.35),
-                0 0 30px rgba(168,85,247,0.25),
-                0 0 70px rgba(168,85,247,0.12),
-                0 20px 50px rgba(0,0,0,0.7);
-            border-color: rgba(168,85,247,0.4);
-        }
-        .folder-card:hover .folder-preview-stack { transform: translateY(-10px); }
+        .folder-card:hover .folder-glow { opacity: 1; width: 100%; }
+        .folder-card         .folder-glow { background: radial-gradient(ellipse, rgba(140,70,220,0.7) 0%, transparent 70%); }
+        .folder-card.fc-blue .folder-glow { background: radial-gradient(ellipse, rgba(56,160,240,0.7) 0%, transparent 70%); }
+        .folder-card.fc-gold .folder-glow { background: radial-gradient(ellipse, rgba(220,160,0,0.7)  0%, transparent 70%); }
 
-        /* Folder body — the dark folder shell */
+        /* ── Folder shell ── */
         .folder-body {
             position: relative;
             z-index: 1;
-            background: linear-gradient(160deg, #1c1c22 0%, #131316 60%, #0e0e11 100%);
-            border: 1px solid rgba(168,85,247,0.2);
-            border-radius: 18px;
-            padding: 1.6rem 1.6rem 1.4rem;
-            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-            box-shadow:
-                0 0 0 1px rgba(168,85,247,0.08),
-                0 0 20px rgba(168,85,247,0.08),
-                0 10px 40px rgba(0,0,0,0.6);
-            overflow: hidden;
-            min-height: 240px;
+            /* Folder shape: flat bottom & sides, notched top-left corner */
+            background: #18181d;
+            border-radius: 4px 14px 14px 14px;
+            /* The folder tab: a small raised bump on top-left */
+            margin-top: 0;
+            padding: 0 1.5rem 1.4rem 1.5rem;
+            /* overflow visible so preview cards can stick out above */
+            overflow: visible;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: box-shadow 0.35s ease;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.6);
         }
-        /* Folder tab on top-left */
+        /* Tab notch on top-left using box-shadow trick */
         .folder-body::before {
             content: '';
             position: absolute;
-            top: -1px; left: 20px;
-            width: 54px; height: 10px;
-            background: linear-gradient(160deg, #1c1c22, #131316);
-            border: 1px solid rgba(168,85,247,0.2);
-            border-bottom: none;
-            border-radius: 6px 6px 0 0;
-        }
-        /* Glowing top edge line */
-        .folder-body::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 10%; right: 10%;
-            height: 1px;
-            background: linear-gradient(to right, transparent, rgba(168,85,247,0.6), transparent);
-            box-shadow: 0 0 10px rgba(168,85,247,0.5);
+            top: -18px; left: 0;
+            width: 36%;
+            height: 20px;
+            background: #18181d;
+            border-radius: 8px 8px 0 0;
+            box-shadow: none;
         }
 
-        /* Preview cards that stick up out of the folder */
+        /* ── Preview cards stack (overhangs above folder top) ── */
         .folder-preview-stack {
-            position: relative;
-            height: 120px;
-            margin-bottom: 1.2rem;
-            transition: transform 0.35s ease;
+            position: absolute;
+            /* sits inside the padding-top gap above the folder */
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88%;
+            height: 130px;
+            z-index: 2;
+            pointer-events: none;
         }
         .folder-preview-stack .preview-card {
             position: absolute;
-            border-radius: 10px;
+            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 6px 24px rgba(0,0,0,0.7), 0 0 12px rgba(168,85,247,0.15);
-            border: 1px solid rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+            bottom: 0;
         }
-        /* Back card — rotated right, peeking */
+        /* Back-right card — tilted right */
         .folder-preview-stack .preview-card:nth-child(1) {
-            width: 68%; height: 95px;
-            top: 0; right: 0;
-            transform: rotate(5deg) translateY(-28px);
-            background: #1e1e28;
+            width: 72%; height: 90px;
+            right: 0; bottom: 0;
+            transform: rotate(4deg);
+            transform-origin: bottom center;
+            background: #1e1e2a;
             z-index: 1;
-            opacity: 0.75;
+            opacity: 0.8;
         }
-        /* Front card — slight left tilt, in front */
+        /* Front-left card — slight left tilt */
         .folder-preview-stack .preview-card:nth-child(2) {
-            width: 75%; height: 100px;
-            top: 0; left: 0;
-            transform: rotate(-3deg) translateY(-32px);
+            width: 76%; height: 95px;
+            left: 0; bottom: 0;
+            transform: rotate(-3deg);
+            transform-origin: bottom center;
+            background: #141420;
             z-index: 2;
-            background: #12121a;
-            box-shadow: 0 8px 28px rgba(0,0,0,0.8), 0 0 16px rgba(168,85,247,0.2);
         }
         .preview-card-inner {
             width: 100%; height: 100%;
             display: flex; align-items: center; justify-content: center;
             font-size: 2rem;
-            color: rgba(168,85,247,0.3);
-            background: linear-gradient(135deg, #0f0f18 0%, #1a1a26 100%);
+        }
+        /* Awards folder — 3 cards fanned dramatically */
+        .folder-card.fc-gold .folder-preview-stack .preview-card:nth-child(1) {
+            width: 60%; height: 80px;
+            right: -4%; bottom: 0;
+            transform: rotate(10deg);
+        }
+        .folder-card.fc-gold .folder-preview-stack .preview-card:nth-child(2) {
+            width: 60%; height: 85px;
+            left: 50%; transform: translateX(-50%) rotate(0deg);
+            z-index: 3;
         }
         .preview-card-inner.has-iframe {
             padding: 0; overflow: hidden; position: relative;
@@ -625,82 +631,41 @@
             pointer-events: none;
         }
 
-        /* Folder footer row */
+        /* ── Folder bottom row: count + label + menu btn ── */
         .folder-footer {
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            margin-top: 0.5rem;
+            padding-top: 1rem;
         }
         .folder-count {
-            font-size: 2rem;
+            font-size: 2.2rem;
             font-weight: 800;
             font-family: 'Space Grotesk', sans-serif;
-            color: var(--text);
+            color: #fff;
             line-height: 1;
         }
         .folder-label {
-            font-size: 0.75rem;
-            color: var(--muted);
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.45);
             font-weight: 500;
             margin-top: 0.2rem;
+            letter-spacing: 0.02em;
         }
         .folder-menu-btn {
-            width: 36px; height: 36px;
+            width: 38px; height: 38px;
             border-radius: 10px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
             display: flex; align-items: center; justify-content: center;
             cursor: pointer;
-            color: var(--muted);
-            font-size: 0.7rem;
-            gap: 2px;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.65rem;
+            letter-spacing: 2px;
             transition: background 0.2s, color 0.2s;
             text-decoration: none;
         }
-        .folder-menu-btn:hover { background: rgba(168,85,247,0.15); color: var(--accent); border-color: rgba(168,85,247,0.3); }
-
-        /* Per-folder glow color overrides */
-        /* Certificates — blue glow */
-        .folder-card.fc-blue::before {
-            background: radial-gradient(ellipse, rgba(96,165,250,0.55) 0%, transparent 70%);
-        }
-        .folder-card.fc-blue:hover::before {
-            background: radial-gradient(ellipse, rgba(96,165,250,0.75) 0%, transparent 70%);
-        }
-        .folder-card.fc-blue .folder-body {
-            border-color: rgba(96,165,250,0.2);
-            box-shadow: 0 0 0 1px rgba(96,165,250,0.08), 0 0 20px rgba(96,165,250,0.08), 0 10px 40px rgba(0,0,0,0.6);
-        }
-        .folder-card.fc-blue .folder-body::after {
-            background: linear-gradient(to right, transparent, rgba(96,165,250,0.6), transparent);
-            box-shadow: 0 0 10px rgba(96,165,250,0.5);
-        }
-        .folder-card.fc-blue .folder-body::before { border-color: rgba(96,165,250,0.2); }
-        .folder-card.fc-blue:hover .folder-body {
-            box-shadow: 0 0 0 1px rgba(96,165,250,0.35), 0 0 30px rgba(96,165,250,0.25), 0 0 70px rgba(96,165,250,0.12), 0 20px 50px rgba(0,0,0,0.7);
-            border-color: rgba(96,165,250,0.4);
-        }
-        /* Awards — gold glow */
-        .folder-card.fc-gold::before {
-            background: radial-gradient(ellipse, rgba(234,179,8,0.5) 0%, transparent 70%);
-        }
-        .folder-card.fc-gold:hover::before {
-            background: radial-gradient(ellipse, rgba(234,179,8,0.7) 0%, transparent 70%);
-        }
-        .folder-card.fc-gold .folder-body {
-            border-color: rgba(234,179,8,0.2);
-            box-shadow: 0 0 0 1px rgba(234,179,8,0.08), 0 0 20px rgba(234,179,8,0.08), 0 10px 40px rgba(0,0,0,0.6);
-        }
-        .folder-card.fc-gold .folder-body::after {
-            background: linear-gradient(to right, transparent, rgba(234,179,8,0.6), transparent);
-            box-shadow: 0 0 10px rgba(234,179,8,0.5);
-        }
-        .folder-card.fc-gold .folder-body::before { border-color: rgba(234,179,8,0.2); }
-        .folder-card.fc-gold:hover .folder-body {
-            box-shadow: 0 0 0 1px rgba(234,179,8,0.35), 0 0 30px rgba(234,179,8,0.25), 0 0 70px rgba(234,179,8,0.12), 0 20px 50px rgba(0,0,0,0.7);
-            border-color: rgba(234,179,8,0.4);
-        }
+        .folder-menu-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
 
         /* Flyout panel that opens when clicking a folder */
         .folder-panel {
@@ -1179,81 +1144,78 @@
 
             <!-- ── Folder 1: Projects ── -->
             <div class="folder-card" onclick="openPanel('panel-projects')">
-                <div class="folder-body">
-                    <div class="folder-preview-stack">
-                        <div class="preview-card">
-                            <div class="preview-card-inner">
-                                <i class="fa-solid fa-cart-shopping"></i>
-                            </div>
-                        </div>
-                        <div class="preview-card">
-                            <div class="preview-card-inner has-iframe">
-                                <iframe src="https://aquarium-booking-production.up.railway.app" loading="lazy" scrolling="no" title="AquaDiveDeep Preview"></iframe>
-                            </div>
+                <div class="folder-glow"></div>
+                <div class="folder-preview-stack">
+                    <div class="preview-card">
+                        <div class="preview-card-inner" style="background:linear-gradient(135deg,#0d0d16,#181828);">
+                            <i class="fa-solid fa-cart-shopping" style="color:rgba(168,85,247,0.5);font-size:2.2rem;"></i>
                         </div>
                     </div>
+                    <div class="preview-card">
+                        <div class="preview-card-inner has-iframe">
+                            <iframe src="https://aquarium-booking-production.up.railway.app" loading="lazy" scrolling="no" title="AquaDiveDeep Preview"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="folder-body">
                     <div class="folder-footer">
                         <div>
                             <div class="folder-count">5</div>
                             <div class="folder-label">Projects</div>
                         </div>
-                        <span class="folder-menu-btn" title="Browse projects">
-                            <i class="fa-solid fa-ellipsis"></i>
-                        </span>
+                        <span class="folder-menu-btn">···</span>
                     </div>
                 </div>
             </div>
 
             <!-- ── Folder 2: Certificates ── -->
             <div class="folder-card fc-blue" onclick="openPanel('panel-certificates')">
-                <div class="folder-body">
-                    <div class="folder-preview-stack">
-                        <div class="preview-card">
-                            <div class="preview-card-inner" style="background:linear-gradient(135deg,#0f1a2a,#1a2a3a);">
-                                <i class="fa-solid fa-award" style="color:rgba(96,165,250,0.4)"></i>
-                            </div>
-                        </div>
-                        <div class="preview-card">
-                            <div class="preview-card-inner" style="background:linear-gradient(135deg,#111823,#1c2535);">
-                                <i class="fa-solid fa-certificate" style="color:rgba(96,165,250,0.35)"></i>
-                            </div>
+                <div class="folder-glow"></div>
+                <div class="folder-preview-stack">
+                    <div class="preview-card">
+                        <div class="preview-card-inner" style="background:linear-gradient(135deg,#0a1020,#121a2e);">
+                            <i class="fa-solid fa-award" style="color:rgba(96,165,250,0.5);font-size:2rem;"></i>
                         </div>
                     </div>
+                    <div class="preview-card">
+                        <div class="preview-card-inner" style="background:linear-gradient(135deg,#0d1525,#162032);">
+                            <i class="fa-solid fa-certificate" style="color:rgba(96,165,250,0.45);font-size:2rem;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="folder-body">
                     <div class="folder-footer">
                         <div>
                             <div class="folder-count">6</div>
                             <div class="folder-label">Certificates</div>
                         </div>
-                        <span class="folder-menu-btn" title="Browse certificates">
-                            <i class="fa-solid fa-ellipsis"></i>
-                        </span>
+                        <span class="folder-menu-btn">···</span>
                     </div>
                 </div>
             </div>
 
             <!-- ── Folder 3: Awards ── -->
             <div class="folder-card fc-gold" onclick="openPanel('panel-awards')">
-                <div class="folder-body">
-                    <div class="folder-preview-stack">
-                        <div class="preview-card">
-                            <div class="preview-card-inner" style="background:linear-gradient(135deg,#1a150a,#2a2010);">
-                                <i class="fa-solid fa-trophy" style="color:rgba(234,179,8,0.35)"></i>
-                            </div>
-                        </div>
-                        <div class="preview-card">
-                            <div class="preview-card-inner" style="background:linear-gradient(135deg,#13100a,#201a0e);">
-                                <i class="fa-solid fa-medal" style="color:rgba(234,179,8,0.3)"></i>
-                            </div>
+                <div class="folder-glow"></div>
+                <div class="folder-preview-stack">
+                    <div class="preview-card">
+                        <div class="preview-card-inner" style="background:linear-gradient(135deg,#1a1200,#2a1e00);">
+                            <i class="fa-solid fa-trophy" style="color:rgba(234,179,8,0.55);font-size:1.8rem;"></i>
                         </div>
                     </div>
+                    <div class="preview-card">
+                        <div class="preview-card-inner" style="background:linear-gradient(135deg,#140e00,#211700);">
+                            <i class="fa-solid fa-medal" style="color:rgba(234,179,8,0.5);font-size:1.8rem;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="folder-body">
                     <div class="folder-footer">
                         <div>
                             <div class="folder-count">5</div>
                             <div class="folder-label">Awards</div>
                         </div>
-                        <span class="folder-menu-btn" title="Browse awards">
-                            <i class="fa-solid fa-ellipsis"></i>
-                        </span>
+                        <span class="folder-menu-btn">···</span>
                     </div>
                 </div>
             </div>
